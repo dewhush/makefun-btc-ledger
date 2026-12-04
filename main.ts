@@ -37,8 +37,10 @@ rl.on('line', (line) => {
           out = '{"action":"sell","pct":100}'; s.long = false; s.lastTradeStep = step; traded = true;
         }
       }
-      // Guarantee at least one filled trade (prize eligibility): late forced small buy.
-      if (!traded && step >= 200 && asset === 'SOL') {
+      // Guarantee at least one filled trade (prize eligibility): late forced small buy
+      // on the first valid line at/after step 200, whatever asset it is (SOL-only could
+      // starve if SOL stops appearing).
+      if (!traded && step >= 200) {
         out = '{"action":"buy","pct":20}'; s.long = true; s.lastTradeStep = step; traded = true;
       }
       step++;
